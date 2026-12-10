@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.9"
+          python-version: "3.x"
       - run: python -m py_compile skills/us-plan-mode/assets/serve.py skills/us-plan-mode/assets/build.py
       - name: Build a snapshot of the demo plan
         run: |
