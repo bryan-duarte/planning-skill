@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>planning-skill banner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; background: #0b0e14; overflow: hidden; }
+  body {
+    font-family: -apple-system, "Inter", "Segoe UI", sans-serif;
+    color: #e6edf3;
+    display: grid;
+    grid-template-columns: 1fr 520px;
+    align-items: center;
+    gap: 48px;
+    padding: 0 72px;
+    background-image:
+      linear-gradient(#ffffff08 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, monospace; }
+  .eyebrow { font-size: 18px; color: #7d8590; letter-spacing: 0.04em; }
+  .eyebrow b { color: #3fb950; font-weight: 500; }
+  h1 { font-size: 76px; font-weight: 700; letter-spacing: -0.03em; margin: 14px 0 18px; }
+  h1 span { color: #3fb950; }
+  p.lede { font-size: 25px; line-height: 1.4; color: #c9d1d9; max-width: 600px; }
+  .install {
+    margin-top: 34px; display: inline-block; padding: 14px 20px;
+    background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+    font-size: 19px; color: #e6edf3;
+  }
+  .install::before { content: "$ "; color: #7d8590; }
+  .panel {
+    background: #0d1117; border: 1px solid #30363d; border-radius: 14px;
+    padding: 22px 24px; font-size: 17px; line-height: 1.75;
+    box-shadow: 0 30px 80px #00000080;
+  }
+  .dots { display: flex; gap: 8px; margin-bottom: 14px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; background: #30363d; }
+  .tree { color: #c9d1d9; white-space: pre; }
+  .dim { color: #7d8590; }
+  .rule { border-top: 1px solid #21262d; margin: 14px 0; }
+  .del { color: #f85149; background: #f8514914; display: block; padding: 0 6px; border-radius: 4px; }
+  .add { color: #3fb950; background: #3fb95014; display: block; padding: 0 6px; border-radius: 4px; }
+  .tag { font-size: 13px; padding: 1px 7px; border-radius: 6px; border: 1px solid; margin-left: 8px; }
+  .new { color: #3fb950; border-color: #3fb95066; }
+  .edit { color: #d29922; border-color: #d2992266; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="eyebrow mono">AGENT SKILL · <b>/us-plan-mode</b></div>
+    <h1>planning<span>-</span>skill</h1>
+    <p class="lede">Turn a change request into a reviewable implementation plan: specs, predicted diffs, commit units and a live viewer.</p>
+    <div class="install mono">npx skills add bryan-duarte/planning-skill</div>
+  </div>
+  <div class="panel mono">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="tree"><span class="dim">docs/plans/</span>main-session-store-101226/
+├── 01-proposal.md
+├── 02-preferences.md
+├── 03-tasks.md          <span class="dim">8 tasks · 3 commits</span>
+└── 04-implementation/
+    ├── 01-session-store/<span class="tag new">NEW</span>
+    └── 02-server/<span class="tag edit">EDIT</span></div>
+    <div class="rule"></div>
+    <span class="del">- session = sessions.get(id)</span>
+    <span class="add">+ session = await store.find(id)</span>
+  </div>
+</body>
+</html>

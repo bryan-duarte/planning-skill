@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  viewer:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skills/us-plan-mode/assets/viewer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: skills/us-plan-mode/assets/viewer/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:ci
+      - run: pnpm build
+      - name: Prebuilt bundle matches the source
+        run: git diff --exit-code -- dist/index.html
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - run: python -m py_compile skills/us-plan-mode/assets/serve.py skills/us-plan-mode/assets/build.py
+      - name: Build a snapshot of the demo plan
+        run: |
+          python skills/us-plan-mode/assets/build.py skills/us-plan-mode/assets/viewer/fixtures/demo-plan
+          test -s skills/us-plan-mode/assets/viewer/fixtures/demo-plan/index.html

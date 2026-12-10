@@ -1,0 +1,152 @@
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --bg-raised: #161b22;
+  --bg-sunken: #010409;
+  --bg-hover: #1f2630;
+  --border: #30363d;
+  --border-muted: #21262d;
+  --text: #e6edf3;
+  --text-muted: #9198a1;
+  --text-faint: #7d8590;
+  --accent: #4493f8;
+  --accent-bg: rgba(56, 139, 253, 0.15);
+  --add: #3fb950;
+  --add-text: #56d364;
+  --add-bg: rgba(46, 160, 67, 0.15);
+  --add-gutter: rgba(46, 160, 67, 0.25);
+  --del: #f85149;
+  --del-text: #ff7b72;
+  --del-bg: rgba(248, 81, 73, 0.15);
+  --del-gutter: rgba(248, 81, 73, 0.25);
+  --warning: #d29922;
+  --warning-bg: rgba(187, 128, 9, 0.15);
+  --decision: #a371f7;
+  --decision-bg: rgba(163, 113, 247, 0.15);
+  --note: #4493f8;
+  --note-bg: rgba(56, 139, 253, 0.12);
+  --kind-new: #3fb950;
+  --kind-edit: #d29922;
+  --kind-delete: #f85149;
+  --shadow: 0 8px 24px rgba(1, 4, 9, 0.6);
+  --token-comment: #8b949e;
+  --token-keyword: #ff7b72;
+  --token-string: #a5d6ff;
+  --token-number: #79c0ff;
+  --token-function: #d2a8ff;
+  --token-type: #ffa657;
+  --token-tag: #7ee787;
+  --token-punctuation: #c9d1d9;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-raised: #f6f8fa;
+  --bg-sunken: #eff2f5;
+  --bg-hover: #eaeef2;
+  --border: #d1d9e0;
+  --border-muted: #e5e9ed;
+  --text: #1f2328;
+  --text-muted: #59636e;
+  --text-faint: #6e7781;
+  --accent: #0969da;
+  --accent-bg: #ddf4ff;
+  --add: #1a7f37;
+  --add-text: #116329;
+  --add-bg: #dafbe1;
+  --add-gutter: #aceebb;
+  --del: #cf222e;
+  --del-text: #a40e26;
+  --del-bg: #ffebe9;
+  --del-gutter: #ffcecb;
+  --warning: #9a6700;
+  --warning-bg: #fff8c5;
+  --decision: #8250df;
+  --decision-bg: #fbefff;
+  --note: #0969da;
+  --note-bg: #ddf4ff;
+  --kind-new: #1a7f37;
+  --kind-edit: #9a6700;
+  --kind-delete: #cf222e;
+  --shadow: 0 8px 24px rgba(140, 149, 159, 0.3);
+  --token-comment: #59636e;
+  --token-keyword: #cf222e;
+  --token-string: #0a3069;
+  --token-number: #0550ae;
+  --token-function: #8250df;
+  --token-type: #953800;
+  --token-tag: #116329;
+  --token-punctuation: #1f2328;
+}
+
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius: 6px;
+  --sidebar-width: 280px;
+  --aside-width: 340px;
+  --content-width: 980px;
+}
+
+.tok-comment,
+.tok-prolog,
+.tok-doctype,
+.tok-cdata {
+  color: var(--token-comment);
+  font-style: italic;
+}
+
+.tok-keyword,
+.tok-operator.tok-arrow,
+.tok-important,
+.tok-atrule,
+.tok-rule {
+  color: var(--token-keyword);
+}
+
+.tok-string,
+.tok-char,
+.tok-attr-value,
+.tok-regex,
+.tok-url {
+  color: var(--token-string);
+}
+
+.tok-number,
+.tok-boolean,
+.tok-constant,
+.tok-symbol,
+.tok-property {
+  color: var(--token-number);
+}
+
+.tok-function,
+.tok-method,
+.tok-decorator {
+  color: var(--token-function);
+}
+
+.tok-class-name,
+.tok-builtin,
+.tok-maybe-class-name {
+  color: var(--token-type);
+}
+
+.tok-tag,
+.tok-selector,
+.tok-attr-name,
+.tok-inserted {
+  color: var(--token-tag);
+}
+
+.tok-punctuation {
+  color: var(--token-punctuation);
+}
+
+::highlight(review-comment) {
+  text-decoration: underline dotted var(--warning);
+  text-decoration-thickness: 2px;
+  background-color: var(--warning-bg);
+}
